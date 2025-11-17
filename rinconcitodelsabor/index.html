@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Rinconcito del Sabor - Restaurante Campestre</title>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --verde-oscuro: #2d5a27;
+            --verde-medio: #4a7c59;
+            --verde-claro: #8fb996;
+            --marron: #8b4513;
+            --marron-claro: #a67c52;
+            --beige: #f5f5dc;
+            --blanco: #ffffff;
+        }
+
+        body {
+            background-color: var(--beige);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Encabezado */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--blanco);
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        header p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Navegación */
+        nav {
+            background-color: var(--verde-oscuro);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 15px 0;
+        }
+
+        nav ul li {
+            margin: 0 20px;
+        }
+
+        nav ul li a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--verde-claro);
+        }
+
+        /* Secciones */
+        section {
+            padding: 80px 0;
+        }
+
+        section h2 {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--verde-oscuro);
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background-color: var(--marron);
+            margin: 15px auto;
+        }
+
+        /* Presentación */
+        .presentacion {
+            background-color: var(--blanco);
+        }
+
+        .presentacion-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .presentacion-texto {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .presentacion-texto p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .presentacion-imagen {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .presentacion-imagen img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .presentacion-imagen:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Menú */
+        .menu {
+            background-color: var(--beige);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .plato {
+            background-color: var(--blanco);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .plato:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .plato-imagen {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .plato-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .plato:hover .plato-imagen img {
+            transform: scale(1.1);
+        }
+
+        .plato-info {
+            padding: 20px;
+        }
+
+        .plato-info h3 {
+            color: var(--verde-oscuro);
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .plato-info p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .plato-precio {
+            color: var(--marron);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Contacto */
+        .contacto {
+            background-color: var(--blanco);
+        }
+
+        .contacto-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .info-contacto {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--verde-claro);
+            padding: 30px;
+            border-radius: 10px;
+            color: var(--blanco);
+        }
+
+        .info-contacto h3 {
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .info-contacto p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-contacto i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .formulario-contacto {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--verde-oscuro);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--verde-medio);
+            outline: none;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--marron);
+            color: var(--blanco);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--marron-claro);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--verde-oscuro);
+            color: var(--blanco);
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .social-links {
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: var(--blanco);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--verde-claro);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+            
+            header p {
+                font-size: 1.2rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            section h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 60px 20px;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 50px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Encabezado -->
+    <header>
+        <div class="container">
+            <h1>El Rinconcito del Sabor</h1>
+            <p>Auténtica cocina campestre de Tarata, Tacna</p>
+        </div>
+    </header>
+
+    <!-- Navegación -->
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#presentacion">Inicio</a></li>
+                <li><a href="#menu">Nuestro Menú</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Sección Principal -->
+    <section id="presentacion" class="presentacion">
+        <div class="container">
+            <h2>Bienvenidos a nuestro rincón</h2>
+            <div class="presentacion-content">
+                <div class="presentacion-texto">
+                    <p>Ubicado en el corazón de Tarata, en el departamento de Tacna, Perú, "El Rinconcito del Sabor" es un restaurante campestre que ofrece una experiencia culinaria única, donde los sabores auténticos de la región se fusionan con la calidez del campo.</p>
+                    <p>Nuestro restaurante nació del deseo de compartir las recetas tradicionales que han pasado de generación en generación, preparadas con ingredientes frescos y locales que capturan la esencia de nuestra tierra.</p>
+                    <p>En "El Rinconcito del Sabor" no solo servimos comida, sino que creamos momentos inolvidables en un ambiente acogedor que te hará sentir como en casa, rodeado de naturaleza y la hospitalidad peruana.</p>
+                </div>
+                <div class="presentacion-imagen">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Interior del restaurante">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menú -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2>Nuestros Platos Típicos</h2>
+            <div class="menu-grid">
+                <div class="plato">
+                    <div class="plato-imagen">
+                        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Pachamanca">
+                    </div>
+                    <div class="plato-info">
+                        <h3>Pachamanca</h3>
+                        <p>Deliciosa combinación de carnes, papas y habas cocidas bajo tierra con hierbas aromáticas, siguiendo la tradición ancestral.</p>
+                        <p class="plato-precio">S/ 35.00</p>
+                    </div>
+                </div>
+                <div class="plato">
+                    <div class="plato-imagen">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Cuy Chactado">
+                    </div>
+                    <div class="plato-info">
+                        <h3>Cuy Chactado</h3>
+                        <p>Tradicional cuy frito bajo una piedra, acompañado de papas doradas, maíz y nuestra salsa especial.</p>
+                        <p class="plato-precio">S/ 28.00</p>
+                    </div>
+                </div>
+                <div class="plato">
+                    <div class="plato-imagen">
+                        <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Rocoto Relleno">
+                    </div>
+                    <div class="plato-info">
+                        <h3>Rocoto Relleno</h3>
+                        <p>Rocoto relleno con carne molida, queso y especias, gratinado al horno y acompañado de pastel de papas.</p>
+                        <p class="plato-precio">S/ 22.00</p>
+                    </div>
+                </div>
+                <div class="plato">
+                    <div class="plato-imagen">
+                        <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Adobo Tacneño">
+                    </div>
+                    <div class="plato-info">
+                        <h3>Adobo Tacneño</h3>
+                        <p>Suave y aromático adobo de cerdo con chicha de jora, especias y hierbas, servido con camote y arroz.</p>
+                        <p class="plato-precio">S/ 20.00</p>
+                    </div>
+                </div>
+                <div class="plato">
+                    <div class="plato-imagen">
+                        <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Chupe de Camarones">
+                    </div>
+                    <div class="plato-info">
+                        <h3>Chupe de Camarones</h3>
+                        <p>Sustanciosa sopa de camarones frescos con leche, huevo, arvejas y hierbas aromáticas.</p>
+                        <p class="plato-precio">S/ 25.00</p>
+                    </div>
+                </div>
+                <div class="plato">
+                    <div class="plato-imagen">
+                        <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Picante a la Tacneña">
+                    </div>
+                    <div class="plato-info">
+                        <h3>Picante a la Tacneña</h3>
+                        <p>Plato emblemático de la región con carne de res, papas y ajíes, servido con arroz blanco.</p>
+                        <p class="plato-precio">S/ 24.00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="contacto">
+        <div class="container">
+            <h2>Contáctanos</h2>
+            <div class="contacto-content">
+                <div class="info-contacto">
+                    <h3>Información de Contacto</h3>
+                    <p><i>📍</i> Tarata, Tacna, Perú</p>
+                    <p><i>📞</i> 903547656</p>
+                    <p><i>✉️</i> rinconcito@gmail.com</p>
+                    <p><i>⏰</i> Horario: Lunes a Domingo 10:00 AM - 10:00 PM</p>
+                </div>
+                <div class="formulario-contacto">
+                    <h3>Envíanos un mensaje</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="nombre">Nombre:</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo Electrónico:</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje:</label>
+                            <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2023 El Rinconcito del Sabor - Todos los derechos reservados</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">📘</a>
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="WhatsApp">💬</a>
+                </div>
+                <p>Diseñado con ❤️ para compartir los sabores de Tarata</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Manejo del formulario de contacto
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Obtener los valores del formulario
+            const nombre = document.getElementById('nombre').value;
+            const email = document.getElementById('email').value;
+            const mensaje = document.getElementById('mensaje').value;
+            
+            // Simular envío del formulario
+            alert(`¡Gracias ${nombre}! Tu mensaje ha sido enviado. Te contactaremos pronto a ${email}.`);
+            
+            // Limpiar el formulario
+            document.getElementById('contactForm').reset();
+        });
+
+        // Navegación suave
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
